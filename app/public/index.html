@@ -98,10 +98,17 @@
                 Total: ₱<span id="total">0.00</span>
             </div>
 
+<<<<<<< HEAD
             <button type="submit">Submit Order</button>
         </form>
 
         <div id="confirmation" class="confirmation"></div>
+=======
+            <button type="submit" id="submit-button">Submit Order</button>
+        </form>
+
+        <div id="confirmation" class="confirmation" aria-live="polite"></div>
+>>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
     </section>
 </main>
 
@@ -122,6 +129,11 @@
         document.getElementById("quantity").value = 1;
         calculateTotal();
 
+<<<<<<< HEAD
+=======
+        document.getElementById("confirmation").textContent = "";
+
+>>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
         document.getElementById("order-form").scrollIntoView({
             behavior: "smooth"
         });
@@ -137,19 +149,38 @@
 
     document.getElementById("quantity").addEventListener("input", calculateTotal);
 
+<<<<<<< HEAD
     document.getElementById("customer-order").addEventListener("submit", function(event) {
+=======
+    document.getElementById("customer-order").addEventListener("submit", async function(event) {
+>>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
         event.preventDefault();
 
         const customerName = document.getElementById("customer-name").value.trim();
         const product = document.getElementById("product").value;
         const quantity = Number(document.getElementById("quantity").value);
+<<<<<<< HEAD
         const total = selectedPrice * quantity;
 
         if (!customerName || !product || selectedPrice <= 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+=======
+        const confirmation = document.getElementById("confirmation");
+        const submitButton = document.getElementById("submit-button");
+
+        if (
+            !customerName ||
+            !product ||
+            selectedPrice <= 0 ||
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 50
+        ) {
+>>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
             alert("Please complete the form and enter a valid quantity.");
             return;
         }
 
+<<<<<<< HEAD
         document.getElementById("confirmation").innerHTML = `
             <h3>Order Submitted Successfully!</h3>
             <p>Customer: ${escapeHTML(customerName)}</p>
@@ -166,6 +197,59 @@
 
     function escapeHTML(value) {
         return value.replace(/[&<>"']/g, function(character) {
+=======
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    customerName: customerName,
+                    product: product,
+                    quantity: quantity
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to submit order.");
+            }
+
+            const order = result.order;
+
+            confirmation.innerHTML = `
+                <h3>Order Submitted Successfully!</h3>
+                <p>Order ID: ${order.id}</p>
+                <p>Customer: ${escapeHTML(order.customerName)}</p>
+                <p>Product: ${escapeHTML(order.product)}</p>
+                <p>Quantity: ${order.quantity}</p>
+                <p>Total: ₱${order.total.toFixed(2)}</p>
+                <p>Status: ${escapeHTML(order.status)}</p>
+            `;
+
+            this.reset();
+            selectedPrice = 0;
+
+            document.getElementById("product").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("total").textContent = "0.00";
+
+        } catch (error) {
+            confirmation.textContent = "Order failed: " + error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Order";
+        }
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(character) {
+>>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
             return {
                 "&": "&amp;",
                 "<": "&lt;",
