@@ -28,6 +28,8 @@
     <a href="#menu">Menu</a>
     <a href="#account">Account</a>
     <a href="#order-form">Place Order</a>
+    <a href="#my-orders" id="my-orders-nav">My Orders</a>
+    <a href="#admin-dashboard" id="admin-nav" class="hidden">Admin Dashboard</a>
 </nav>
 
 <main>
@@ -130,11 +132,58 @@
         </div>
     </section>
 
+    <section id="admin-dashboard" class="order-section hidden">
+        <div class="section-heading">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>Admin Dashboard</h2>
+            <p>View all customer orders, update order statuses, and create staff accounts.</p>
+        </div>
+
+        <div class="panel">
+            <div class="total-row">
+                <strong>All Customer Orders</strong>
+                <button id="refresh-admin-orders" class="button" type="button">Refresh Orders</button>
+            </div>
+            <p id="admin-orders-message" class="form-message" role="status" aria-live="polite">Loading orders...</p>
+            <div class="orders-list" id="admin-orders-list" aria-live="polite"></div>
+        </div>
+
+        <div class="panel" style="margin-top: 1.5rem;">
+            <h3>Create Staff Account</h3>
+            <p class="form-intro">Create a staff login. Staff accounts can be created only by an administrator.</p>
+            <form id="create-staff-form">
+                <label for="staff-username">Staff username</label>
+                <input id="staff-username" name="username" type="text" minlength="3" maxlength="30"
+                       pattern="[A-Za-z0-9_]{3,30}" required>
+                <label for="staff-password">Temporary staff password</label>
+                <input id="staff-password" name="password" type="password" minlength="8" maxlength="72" required>
+                <button class="button" type="submit">Create Staff Account</button>
+                <p id="staff-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="my-orders" class="order-section">
+        <div class="section-heading">
+            <p class="eyebrow">ORDER TRACKING</p>
+            <h2>My Orders</h2>
+            <p>View your submitted orders and check their latest status.</p>
+        </div>
+        <div class="panel">
+            <div class="total-row">
+                <strong>Your order history</strong>
+                <button id="refresh-orders" class="button" type="button">Refresh</button>
+            </div>
+            <p id="orders-message" class="form-message" role="status" aria-live="polite">Log in as a customer to view your orders.</p>
+            <div id="orders-list" class="orders-list" aria-live="polite"></div>
+        </div>
+    </section>
+
     <section id="order-form" class="order-section">
         <div class="section-heading">
             <p class="eyebrow">QUICK CHECKOUT</p>
             <h2>Place your order</h2>
-            <p>Select a menu item first, then complete the form.</p>
+            <p>Log in as a customer, select a menu item, and complete your order.</p>
         </div>
         <form id="customer-order" class="panel">
             <label for="customer-name">Customer name</label>
