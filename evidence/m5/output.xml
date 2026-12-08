@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-12-08T12:56:02.240632" rpa="false" schemaversion="5">
+<suite id="s1" name="Campus Canteen Ui" source="C:\Users\Microsoft\Downloads\Github-TESTQUA\tqa-fp-campus-canteen\tests\robot\campus_canteen_ui.robot">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-12-08T12:56:03.247773" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>http://localhost:3000</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-08T12:56:03.246793" elapsed="3.063769"/>
+</kw>
+<test id="s1-t1" name="TC-F03 Display Available Menu Items" line="8">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Chicken Rice Meal</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.313553" elapsed="0.128656"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Ham Sandwich</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.443206" elapsed="0.023937"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>French Fries</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.478113" elapsed="0.109714"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Chicken Burger</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.588835" elapsed="0.022926"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Iced Tea</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.612752" elapsed="0.034908"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Bottled Water</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.650752" elapsed="0.029821"/>
+</kw>
+<doc>Verify that available menu items are displayed.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T12:56:06.311560" elapsed="0.370208"/>
+</test>
+<test id="s1-t2" name="TC-F08 Select A Menu Item" line="18">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:06.688954" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.687858" elapsed="0.015652"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.704511" elapsed="0.051858"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:06.757814" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.757368" elapsed="0.017951"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.776319" elapsed="0.036898"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.685559" elapsed="0.128659"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:06.851117" level="INFO">${product} = Chicken Burger</msg>
+<var>${product}</var>
+<arg>id=product</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.815212" elapsed="0.035905"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${product}</arg>
+<arg>Chicken Burger</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.852115" elapsed="0.001997"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:06.900985" level="INFO">${price} = ₱65.00</msg>
+<var>${price}</var>
+<arg>id=price</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.855107" elapsed="0.045878"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${price}</arg>
+<arg>65.00</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.902979" elapsed="0.001994"/>
+</kw>
+<doc>Verify that a customer can select a menu item.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T12:56:06.682568" elapsed="0.234380"/>
+</test>
+<test id="s1-t3" name="TC-F09 Calculate Order Total" line="27">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:06.933893" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.933893" elapsed="0.027935"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.963827" elapsed="0.039889"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.005862" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.004709" elapsed="0.012962"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.018668" elapsed="0.030926"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.932903" elapsed="0.116691"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.051585" elapsed="0.110700"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.165287" level="INFO">Typing text '2' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.163680" elapsed="0.142220"/>
+</kw>
+<arg>2</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.050874" elapsed="0.256130"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.348785" level="INFO">${total} = 130.00</msg>
+<var>${total}</var>
+<arg>id=total</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.307895" elapsed="0.040890"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>130.00</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.349783" elapsed="0.000999"/>
+</kw>
+<doc>Verify that the order total is calculated from price and quantity.</doc>
+<status status="PASS" start="2026-12-08T12:56:06.920930" elapsed="0.430848"/>
+</test>
+<test id="s1-t4" name="TC-F12 Quantity Below Minimum" line="34">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.361818" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.361818" elapsed="0.018883"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.381701" elapsed="0.034905"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.417604" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.416606" elapsed="0.014959"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.431565" elapsed="0.034909"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.359756" elapsed="0.106718"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.468466" elapsed="0.078790"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.549627" level="INFO">Typing text '0' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.548259" elapsed="0.139620"/>
+</kw>
+<arg>0</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.467468" elapsed="0.220411"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.689873" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:07.704214" level="INFO">${valid} = False</msg>
+<var>${valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.688876" elapsed="0.015338"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${valid}</arg>
+<arg>${False}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.704832" elapsed="0.001997"/>
+</kw>
+<doc>Verify that a quantity below the minimum is rejected.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.354775" elapsed="0.354050"/>
+</test>
+<test id="s1-t5" name="TC-F13 Minimum Quantity" line="41">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.718798" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.718133" elapsed="0.016621"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.735752" elapsed="0.043882"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.780633" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.779634" elapsed="0.009992"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.791256" elapsed="0.039250"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.715804" elapsed="0.114702"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.832846" elapsed="0.076498"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:07.913549" level="INFO">Typing text '1' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.912284" elapsed="0.125660"/>
+</kw>
+<arg>1</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.831494" elapsed="0.206450"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.064871" level="INFO">${quantity} = 1</msg>
+<var>${quantity}</var>
+<arg>id=quantity</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.038940" elapsed="0.025931"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${quantity}</arg>
+<arg>1</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.065870" elapsed="0.001994"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.105762" level="INFO">${total} = 65.00</msg>
+<var>${total}</var>
+<arg>id=total</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.067864" elapsed="0.038896"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>65.00</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.107758" elapsed="0.001998"/>
+</kw>
+<doc>Verify that the minimum quantity of 1 is accepted.</doc>
+<status status="PASS" start="2026-12-08T12:56:07.713813" elapsed="0.397938"/>
+</test>
+<test id="s1-t6" name="TC-F14 Maximum Quantity" line="50">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.119724" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.118866" elapsed="0.012827"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.132689" elapsed="0.037901"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.171585" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.170590" elapsed="0.016961"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.187551" elapsed="0.034899"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.117730" elapsed="0.105740"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.228441" elapsed="0.068856"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.298789" level="INFO">Typing text '50' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.297297" elapsed="0.121630"/>
+</kw>
+<arg>50</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.226442" elapsed="0.192485"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.419927" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:08.428900" level="INFO">${valid} = True</msg>
+<var>${valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.419927" elapsed="0.009970"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${valid}</arg>
+<arg>${True}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.430896" elapsed="0.001993"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.464802" level="INFO">${total} = 3250.00</msg>
+<var>${total}</var>
+<arg>id=total</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.433887" elapsed="0.030915"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>3250.00</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.466896" elapsed="0.000897"/>
+</kw>
+<doc>Verify that the maximum quantity of 50 is accepted.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.114740" elapsed="0.354051"/>
+</test>
+<test id="s1-t7" name="TC-F15 Quantity Boundary Data Driven" line="59">
+<kw name="Check Quantity Boundary">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.479768" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.478773" elapsed="0.009964"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.490081" elapsed="0.041543"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.533620" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.532620" elapsed="0.014960"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.547580" elapsed="0.031940"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.474774" elapsed="0.105410"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.581491" elapsed="0.063830"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.647316" level="INFO">Typing text '0' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.646317" elapsed="0.108710"/>
+</kw>
+<arg>${quantity}</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.580512" elapsed="0.174515"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.756919" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:08.764999" level="INFO">${actual_valid} = False</msg>
+<var>${actual_valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.756026" elapsed="0.008973"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_valid}</arg>
+<arg>${expected_valid}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.765998" elapsed="0.000997"/>
+</kw>
+<arg>0</arg>
+<arg>${False}</arg>
+<status status="PASS" start="2026-12-08T12:56:08.472782" elapsed="0.294213"/>
+</kw>
+<kw name="Check Quantity Boundary">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.770985" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.770985" elapsed="0.009971"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.781959" elapsed="0.033904"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.817860" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.816865" elapsed="0.014956"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.832820" elapsed="0.033907"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.768991" elapsed="0.097736"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.868723" elapsed="0.063828"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:08.934549" level="INFO">Typing text '1' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.933550" elapsed="0.107712"/>
+</kw>
+<arg>${quantity}</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.867725" elapsed="0.173537"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.043002" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:09.050237" level="INFO">${actual_valid} = True</msg>
+<var>${actual_valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.042258" elapsed="0.007979"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_valid}</arg>
+<arg>${expected_valid}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.051236" elapsed="0.001996"/>
+</kw>
+<arg>1</arg>
+<arg>${True}</arg>
+<status status="PASS" start="2026-12-08T12:56:08.767993" elapsed="0.285239"/>
+</kw>
+<kw name="Check Quantity Boundary">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.057218" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.057218" elapsed="0.008976"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.066194" elapsed="0.034907"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.102100" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.101101" elapsed="0.014959"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.117059" elapsed="0.029458"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.056223" elapsed="0.091305"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.149511" elapsed="0.062832"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.213340" level="INFO">Typing text '50' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.212343" elapsed="0.119679"/>
+</kw>
+<arg>${quantity}</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.147528" elapsed="0.184494"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.333021" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:09.341993" level="INFO">${actual_valid} = True</msg>
+<var>${actual_valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.333021" elapsed="0.008972"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_valid}</arg>
+<arg>${expected_valid}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.342994" elapsed="0.001993"/>
+</kw>
+<arg>50</arg>
+<arg>${True}</arg>
+<status status="PASS" start="2026-12-08T12:56:09.054227" elapsed="0.290760"/>
+</kw>
+<kw name="Check Quantity Boundary">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.348978" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.348978" elapsed="0.009972"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.359947" elapsed="0.027926"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.388871" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.387873" elapsed="0.014958"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.403829" elapsed="0.030917"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.347980" elapsed="0.087765"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.437740" elapsed="0.059839"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.498577" level="INFO">Typing text '51' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.498577" elapsed="0.107711"/>
+</kw>
+<arg>${quantity}</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.435745" elapsed="0.170543"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.607507" level="INFO">Executing JavaScript:
+return document.getElementById("quantity").checkValidity();
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:09.615264" level="INFO">${actual_valid} = False</msg>
+<var>${actual_valid}</var>
+<arg>return document.getElementById("quantity").checkValidity();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.607285" elapsed="0.007979"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_valid}</arg>
+<arg>${expected_valid}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.616262" elapsed="0.001996"/>
+</kw>
+<arg>51</arg>
+<arg>${False}</arg>
+<status status="PASS" start="2026-12-08T12:56:09.345984" elapsed="0.272274"/>
+</kw>
+<doc>Verify quantity boundaries using four test data rows.</doc>
+<status status="PASS" start="2026-12-08T12:56:08.470787" elapsed="1.148469"/>
+</test>
+<test id="s1-t8" name="TC-F16 Valid Order Submission" line="67">
+<kw name="Select Chicken Burger">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.625240" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.625240" elapsed="0.007976"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(@onclick,"selectProduct('Chicken Burger'")]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.634292" elapsed="0.031835"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.667126" level="INFO">Executing JavaScript:
+document.querySelector('button[onclick*="selectProduct(\'Chicken Burger\'"]').click()
+Without any arguments.</msg>
+<arg>document.querySelector('button[onclick*="selectProduct(\\'Chicken Burger\\'"]').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.667126" elapsed="0.014960"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=product</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.682086" elapsed="0.031914"/>
+</kw>
+<doc>Select Chicken Burger from the menu.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.623244" elapsed="0.090756"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.715995" level="INFO">Typing text 'Andrew Robot Test' into text field 'id=customer-name'.</msg>
+<arg>id=customer-name</arg>
+<arg>Andrew Robot Test</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.714998" elapsed="0.162685"/>
+</kw>
+<kw name="Input Quantity">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=quantity</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.879664" elapsed="0.054853"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:09.935878" level="INFO">Typing text '2' into text field 'id=quantity'.</msg>
+<arg>id=quantity</arg>
+<arg>${quantity}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.934517" elapsed="0.097741"/>
+</kw>
+<arg>2</arg>
+<doc>Enter a quantity in the order form.</doc>
+<status status="PASS" start="2026-12-08T12:56:09.878667" elapsed="0.153591"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:10.057189" level="INFO">${total} = 130.00</msg>
+<var>${total}</var>
+<arg>id=total</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.033254" elapsed="0.023935"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>130.00</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.058187" elapsed="0.001997"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:10.061180" level="INFO">Executing JavaScript:
+document.getElementById("submit-button").click()
+Without any arguments.</msg>
+<arg>document.getElementById("submit-button").click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.061180" elapsed="0.019945"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>id=confirmation</arg>
+<arg>Order Submitted Successfully!</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.082125" elapsed="0.050862"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:10.164902" level="INFO">Element 'id=confirmation' contains text 'Order Submitted Successfully!'.</msg>
+<arg>id=confirmation</arg>
+<arg>Order Submitted Successfully!</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.133986" elapsed="0.030916"/>
+</kw>
+<doc>Verify that a valid customer order can be submitted.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T12:56:09.621248" elapsed="0.545656"/>
+</test>
+<test id="s1-t9" name="TC-NF01 Page Load Performance" line="79">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:10.171061" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>http://localhost:3000</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.171061" elapsed="0.116644"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T12:56:10.289568" level="INFO">Executing JavaScript:
+return performance.getEntriesByType('navigation')[0].loadEventEnd / 1000;
+Without any arguments.</msg>
+<msg time="2026-12-08T12:56:10.306524" level="INFO">${load_time} = 0.07439999997615815</msg>
+<var>${load_time}</var>
+<arg>return performance.getEntriesByType('navigation')[0].loadEventEnd / 1000;</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.288571" elapsed="0.017953"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Page Load Time: ${load_time} seconds</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.307522" elapsed="0.004020"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${load_time} &lt; 3</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.313506" elapsed="0.002992"/>
+</kw>
+<doc>Verify that the canteen website loads within 3 seconds.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.168893" elapsed="0.147775"/>
+</test>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-08T12:56:10.319528" elapsed="2.635418"/>
+</kw>
+<status status="PASS" start="2026-12-08T12:56:02.243436" elapsed="10.711510"/>
+</suite>
+<statistics>
+<total>
+<stat pass="9" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Campus Canteen Ui" id="s1" pass="9" fail="0" skip="0">Campus Canteen Ui</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
