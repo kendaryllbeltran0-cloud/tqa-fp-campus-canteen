@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 const ordersFile = path.join(__dirname, "data", "orders.json");
 const usersFile = path.join(__dirname, "data", "users.json");
+const menuFile = path.join(__dirname, "data", "menu.json");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -36,8 +37,8 @@ app.use(session({
 
 app.use(express.static(path.join(__dirname, "public")));
 
-// Menu data
-const menu = [
+// Default menu data is stored in menu.json so staff changes persist after restart.
+const defaultMenu = [
     { id: 1, name: "Chicken Rice Meal", price: 85, available: true },
     { id: 2, name: "Ham Sandwich", price: 45, available: true },
     { id: 3, name: "French Fries", price: 50, available: true },
@@ -60,6 +61,10 @@ function ensureDataFiles() {
 
     if (!fs.existsSync(usersFile)) {
         fs.writeFileSync(usersFile, "[]");
+    }
+
+    if (!fs.existsSync(menuFile)) {
+        fs.writeFileSync(menuFile, JSON.stringify(defaultMenu, null, 2));
     }
 }
 
@@ -100,6 +105,25 @@ function readUsers() {
 
 function saveUsers(users) {
     saveJSON(usersFile, users);
+}
+
+function readMenu() {
+    return readJSON(menuFile);
+}
+
+function saveMenu(items) {
+    saveJSON(menuFile, items);
+}
+
+function validateMenuItem(name, price, available) {
+    return typeof name === "string" &&
+        name.trim().length >= 2 &&
+        name.trim().length <= 60 &&
+        typeof price === "number" &&
+        Number.isFinite(price) &&
+        price > 0 &&
+        price <= 100000 &&
+        typeof available === "boolean";
 }
 
 // Remove private fields before returning user information
@@ -414,13 +438,90 @@ app.post("/api/admin/staff", requireAdmin, async (req, res) => {
     }
 });
 
-// Menu
+// Public menu: customers see available items; staff can see all items.
 app.get("/api/menu", (req, res) => {
-    res.status(200).json(menu);
+    try {
+        const items = readMenu();
+        const isStaff = ["staff", "admin"].includes(req.session.user?.role);
+        res.status(200).json(isStaff ? items : items.filter(item => item.available));
+    } catch (error) {
+        res.status(500).json({ message: "Unable to retrieve menu." });
+    }
+});
+
+// Staff and administrators can create menu items.
+app.post("/api/menu", requireStaff, (req, res) => {
+    try {
+        const { name, price, available = true } = req.body;
+        if (!validateMenuItem(name, price, available)) {
+            return res.status(400).json({ message: "Enter a valid item name, price, and availability." });
+        }
+        const items = readMenu();
+        if (items.some(item => item.name.toLowerCase() === name.trim().toLowerCase())) {
+            return res.status(409).json({ message: "A menu item with that name already exists." });
+        }
+        const item = {
+            id: items.length ? Math.max(...items.map(entry => entry.id)) + 1 : 1,
+            name: name.trim(),
+            price: Math.round(price * 100) / 100,
+            available
+        };
+        items.push(item);
+        saveMenu(items);
+        res.status(201).json({ message: "Menu item added successfully.", item });
+    } catch (error) {
+        console.error("Menu creation error:", error);
+        res.status(500).json({ message: "Unable to add menu item." });
+    }
+});
+
+// Staff and administrators can edit menu items.
+app.patch("/api/menu/:id", requireStaff, (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        const { name, price, available } = req.body;
+        if (!Number.isInteger(id) || id < 1 || !validateMenuItem(name, price, available)) {
+            return res.status(400).json({ message: "Enter valid menu item details." });
+        }
+        const items = readMenu();
+        const item = items.find(entry => entry.id === id);
+        if (!item) return res.status(404).json({ message: "Menu item not found." });
+        if (items.some(entry => entry.id !== id && entry.name.toLowerCase() === name.trim().toLowerCase())) {
+            return res.status(409).json({ message: "A menu item with that name already exists." });
+        }
+        item.name = name.trim();
+        item.price = Math.round(price * 100) / 100;
+        item.available = available;
+        saveMenu(items);
+        res.status(200).json({ message: "Menu item updated successfully.", item });
+    } catch (error) {
+        console.error("Menu update error:", error);
+        res.status(500).json({ message: "Unable to update menu item." });
+    }
+});
+
+// Staff and administrators can delete menu items.
+app.delete("/api/menu/:id", requireStaff, (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id < 1) {
+            return res.status(400).json({ message: "Invalid menu item ID." });
+        }
+        const items = readMenu();
+        const remaining = items.filter(item => item.id !== id);
+        if (remaining.length === items.length) {
+            return res.status(404).json({ message: "Menu item not found." });
+        }
+        saveMenu(remaining);
+        res.status(200).json({ message: "Menu item deleted successfully." });
+    } catch (error) {
+        console.error("Menu deletion error:", error);
+        res.status(500).json({ message: "Unable to delete menu item." });
+    }
 });
 
 // Existing order listing
-app.get("/api/orders", requireStaff, (req, res) => {
+app.get("/api/orders", requireAdmin, (req, res) => {
     try {
         const status = req.query.status;
         let orders = readOrders();
@@ -484,7 +585,7 @@ app.post("/api/orders", requireLogin, (req, res) => {
             });
         }
 
-        const selectedProduct = menu.find(item =>
+        const selectedProduct = readMenu().find(item =>
             item.name === product && item.available
         );
 
@@ -527,7 +628,7 @@ app.post("/api/orders", requireLogin, (req, res) => {
 });
 
 // Protected administrator/staff order listing
-app.get("/api/admin/orders", requireStaff, (req, res) => {
+app.get("/api/admin/orders", requireAdmin, (req, res) => {
     try {
         const orders = readOrders();
 

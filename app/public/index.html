@@ -29,6 +29,7 @@
     <a href="#account">Account</a>
     <a href="#order-form">Place Order</a>
     <a href="#my-orders" id="my-orders-nav">My Orders</a>
+    <a href="#staff-dashboard" id="staff-nav" class="hidden">Staff Dashboard</a>
     <a href="#admin-dashboard" id="admin-nav" class="hidden">Admin Dashboard</a>
 </nav>
 
@@ -86,49 +87,49 @@
             <h2>Our food and drinks</h2>
             <p>Choose from our available canteen products.</p>
         </div>
-        <div class="menu-grid">
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">🍗</div>
-                <h3>Chicken Rice Meal</h3>
-                <p>Delicious chicken served with steamed rice.</p>
-                <strong>₱85.00</strong>
-                <button class="button button-full" type="button" data-product="Chicken Rice Meal" data-price="85">Order now</button>
-            </article>
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">🥪</div>
-                <h3>Ham Sandwich</h3>
-                <p>Fresh bread with ham and vegetables.</p>
-                <strong>₱45.00</strong>
-                <button class="button button-full" type="button" data-product="Ham Sandwich" data-price="45">Order now</button>
-            </article>
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">🍟</div>
-                <h3>French Fries</h3>
-                <p>Crispy and freshly prepared fries.</p>
-                <strong>₱50.00</strong>
-                <button class="button button-full" type="button" data-product="French Fries" data-price="50">Order now</button>
-            </article>
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">🍔</div>
-                <h3>Chicken Burger</h3>
-                <p>Chicken patty served in a soft burger bun.</p>
-                <strong>₱65.00</strong>
-                <button class="button button-full" type="button" data-product="Chicken Burger" data-price="65">Order now</button>
-            </article>
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">🧋</div>
-                <h3>Iced Tea</h3>
-                <p>Refreshing cold iced tea.</p>
-                <strong>₱25.00</strong>
-                <button class="button button-full" type="button" data-product="Iced Tea" data-price="25">Order now</button>
-            </article>
-            <article class="menu-card">
-                <div class="food-icon" aria-hidden="true">💧</div>
-                <h3>Bottled Water</h3>
-                <p>Refreshing drinking water.</p>
-                <strong>₱20.00</strong>
-                <button class="button button-full" type="button" data-product="Bottled Water" data-price="20">Order now</button>
-            </article>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="staff-dashboard" class="order-section hidden">
+        <div class="section-heading">
+            <p class="eyebrow">CANTEEN OPERATIONS</p>
+            <h2>Staff Dashboard – Menu Management</h2>
+            <p>Add new products, update prices and availability, or remove menu items.</p>
+        </div>
+        <div class="panel menu-management-panel">
+            <h3 id="menu-form-heading">Add Menu Item</h3>
+            <form id="menu-form" class="menu-form">
+                <input id="menu-item-id" type="hidden">
+                <div class="menu-form-fields">
+                    <div>
+                        <label for="menu-name">Item name</label>
+                        <input id="menu-name" name="name" type="text" minlength="2" maxlength="60" required>
+                    </div>
+                    <div>
+                        <label for="menu-price">Price (₱)</label>
+                        <input id="menu-price" name="price" type="number" min="0.01" max="100000" step="0.01" required>
+                    </div>
+                    <div class="availability-field">
+                        <label for="menu-available">Availability</label>
+                        <select id="menu-available" name="available">
+                            <option value="true">Available</option>
+                            <option value="false">Unavailable</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="menu-form-actions">
+                    <button class="button" id="save-menu-item" type="submit">Add Menu Item</button>
+                    <button class="button button-secondary hidden" id="cancel-menu-edit" type="button">Cancel Edit</button>
+                </div>
+                <p id="menu-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="panel menu-management-list">
+            <div class="total-row">
+                <strong>Current Menu Items</strong>
+                <button id="refresh-menu" class="button" type="button">Refresh Menu</button>
+            </div>
+            <div id="staff-menu-list" class="staff-menu-list" aria-live="polite"></div>
         </div>
     </section>
 
@@ -151,7 +152,7 @@
         <div class="panel" style="margin-top: 1.5rem;">
             <h3>Create Staff Account</h3>
             <p class="form-intro">Create a staff login. Staff accounts can be created only by an administrator.</p>
-            <form id="create-staff-form">
+            <form id="create-staff-form" class="panel admin-only hidden">
                 <label for="staff-username">Staff username</label>
                 <input id="staff-username" name="username" type="text" minlength="3" maxlength="30"
                        pattern="[A-Za-z0-9_]{3,30}" required>

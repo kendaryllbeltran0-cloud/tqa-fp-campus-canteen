@@ -34,12 +34,183 @@
         return result;
     }
 
+    const foodIcons = {
+        "chicken rice": "🍗", "sandwich": "🥪", "fries": "🍟",
+        "burger": "🍔", "tea": "🧋", "water": "💧"
+    };
+
+    function menuIcon(name) {
+        const key = Object.keys(foodIcons).find((term) => name.toLowerCase().includes(term));
+        return key ? foodIcons[key] : "🍽️";
+    }
+
+    function renderMenu(items) {
+        const grid = byId("menu-grid");
+        grid.replaceChildren();
+        if (!items.length) {
+            const empty = document.createElement("p");
+            empty.className = "form-message";
+            empty.textContent = "No menu items are currently available.";
+            grid.appendChild(empty);
+            return;
+        }
+
+        items.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "menu-card";
+            const icon = document.createElement("div");
+            icon.className = "food-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = menuIcon(item.name);
+            const title = document.createElement("h3");
+            title.textContent = item.name;
+            const description = document.createElement("p");
+            description.textContent = item.available ? "Freshly prepared for your break." : "Currently unavailable.";
+            const price = document.createElement("strong");
+            price.textContent = `₱${Number(item.price).toFixed(2)}`;
+            card.append(icon, title, description, price);
+
+            if (item.available && currentUser?.role === "customer") {
+                const orderButton = document.createElement("button");
+                orderButton.type = "button";
+                orderButton.className = "button button-full";
+                orderButton.textContent = "Order now";
+                orderButton.addEventListener("click", () => {
+                    selectedPrice = Number(item.price);
+                    byId("product").value = item.name;
+                    byId("price").value = `₱${selectedPrice.toFixed(2)}`;
+                    byId("quantity").value = "1";
+                    calculateTotal();
+                    byId("order-message").textContent = "";
+                    byId("confirmation").classList.add("hidden");
+                    byId("order-form").scrollIntoView({ behavior: "smooth" });
+                });
+                card.appendChild(orderButton);
+            } else if (item.available && !currentUser) {
+                const loginNote = document.createElement("small");
+                loginNote.textContent = "Log in as a customer to order.";
+                card.appendChild(loginNote);
+            }
+            grid.appendChild(card);
+        });
+    }
+
+    async function loadMenu() {
+        try {
+            const items = await apiRequest("/api/menu");
+            renderMenu(items);
+            if (["staff", "admin"].includes(currentUser?.role)) {
+                renderStaffMenu(items);
+            }
+        } catch (error) {
+            byId("menu-grid").textContent = error.message;
+            if (byId("staff-menu-list")) byId("staff-menu-list").textContent = error.message;
+        }
+    }
+
+    function resetMenuForm() {
+        byId("menu-form").reset();
+        byId("menu-item-id").value = "";
+        byId("menu-form-heading").textContent = "Add Menu Item";
+        byId("save-menu-item").textContent = "Add Menu Item";
+        byId("cancel-menu-edit").classList.add("hidden");
+    }
+
+    function renderStaffMenu(items) {
+        const container = byId("staff-menu-list");
+        container.replaceChildren();
+        if (!items.length) {
+            container.textContent = "No menu items found.";
+            return;
+        }
+        items.forEach((item) => {
+            const row = document.createElement("article");
+            row.className = "staff-menu-row";
+            const details = document.createElement("div");
+            details.className = "staff-menu-details";
+            const name = document.createElement("strong");
+            name.textContent = item.name;
+            const meta = document.createElement("span");
+            meta.textContent = `₱${Number(item.price).toFixed(2)} · ${item.available ? "Available" : "Unavailable"}`;
+            details.append(name, meta);
+
+            const actions = document.createElement("div");
+            actions.className = "staff-menu-actions";
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "button";
+            edit.textContent = "Edit";
+            edit.addEventListener("click", () => {
+                byId("menu-item-id").value = item.id;
+                byId("menu-name").value = item.name;
+                byId("menu-price").value = item.price;
+                byId("menu-available").value = String(item.available);
+                byId("menu-form-heading").textContent = `Edit ${item.name}`;
+                byId("save-menu-item").textContent = "Save Changes";
+                byId("cancel-menu-edit").classList.remove("hidden");
+                byId("menu-name").focus();
+                byId("menu-form").scrollIntoView({ behavior: "smooth" });
+            });
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "button button-danger";
+            remove.textContent = "Delete";
+            remove.addEventListener("click", async () => {
+                if (!window.confirm(`Delete "${item.name}" from the menu?`)) return;
+                remove.disabled = true;
+                try {
+                    const result = await apiRequest(`/api/menu/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+                    setMessage(byId("menu-message"), result.message);
+                    await loadMenu();
+                } catch (error) {
+                    setMessage(byId("menu-message"), error.message, true);
+                } finally {
+                    remove.disabled = false;
+                }
+            });
+            actions.append(edit, remove);
+            row.append(details, actions);
+            container.appendChild(row);
+        });
+    }
+
+    byId("menu-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!["staff", "admin"].includes(currentUser?.role)) return;
+        const id = byId("menu-item-id").value;
+        const payload = {
+            name: byId("menu-name").value.trim(),
+            price: Number(byId("menu-price").value),
+            available: byId("menu-available").value === "true"
+        };
+        const button = byId("save-menu-item");
+        button.disabled = true;
+        try {
+            const result = await apiRequest(id ? `/api/menu/${encodeURIComponent(id)}` : "/api/menu", {
+                method: id ? "PATCH" : "POST",
+                body: JSON.stringify(payload)
+            });
+            setMessage(byId("menu-message"), result.message);
+            resetMenuForm();
+            await loadMenu();
+        } catch (error) {
+            setMessage(byId("menu-message"), error.message, true);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    byId("cancel-menu-edit").addEventListener("click", resetMenuForm);
+    byId("refresh-menu").addEventListener("click", loadMenu);
+
     function updateAccount(user) {
         currentUser = user || null;
         const status = byId("account-status");
         const logout = byId("logout-button");
         const isCustomer = currentUser?.role === "customer";
         const isAdmin = currentUser?.role === "admin";
+        const isStaff = currentUser?.role === "staff";
+        const canManageMenu = isAdmin || isStaff;
 
         if (currentUser) {
             status.textContent = `Signed in as ${currentUser.username} (${currentUser.role}).`;
@@ -53,6 +224,12 @@
         byId("my-orders-nav").classList.toggle("hidden", !isCustomer);
         byId("admin-dashboard").classList.toggle("hidden", !isAdmin);
         byId("admin-nav").classList.toggle("hidden", !isAdmin);
+        byId("staff-dashboard").classList.toggle("hidden", !canManageMenu);
+        byId("staff-nav").classList.toggle("hidden", !canManageMenu);
+        document.querySelectorAll(".admin-only").forEach((element) => {
+            element.classList.toggle("hidden", !isAdmin);
+        });
+        loadMenu();
         byId("account").classList.toggle("hidden", Boolean(currentUser));
 
         if (isCustomer) {
