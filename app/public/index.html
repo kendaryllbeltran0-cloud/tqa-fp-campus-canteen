@@ -1,227 +1,168 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Porpis Campus Canteen pre-order and pickup management system.">
     <title>Porpis Campus Canteen</title>
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
-
-<header>
-    <h1>Porpis Campus Canteen</h1>
-    <p>Campus Canteen Pre-order and Pickup Management System</p>
+<header class="site-header">
+    <div class="header-inner">
+        <div>
+            <p class="eyebrow">PORPIS CAMPUS</p>
+            <h1>Campus Canteen</h1>
+            <p>Pre-order your favorites. Pick them up with ease.</p>
+        </div>
+        <div class="account-panel" aria-live="polite">
+            <span id="account-status">You are browsing as a guest.</span>
+            <button id="logout-button" class="button button-light hidden" type="button">Log out</button>
+        </div>
+    </div>
 </header>
 
-<nav>
+<nav aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#menu">Menu</a>
+    <a href="#account">Account</a>
     <a href="#order-form">Place Order</a>
 </nav>
 
 <main>
     <section id="home" class="welcome">
-        <h2>Welcome to the Campus Canteen!</h2>
-        <p>Order your favorite food and drinks in advance.</p>
-        <a href="#menu" class="menu-button">View Menu</a>
+        <div>
+            <p class="eyebrow">FRESH • SIMPLE • CONVENIENT</p>
+            <h2>Your campus favorites, ready when you are.</h2>
+            <p>Browse the menu, choose your meal, and submit your pre-order in a few easy steps.</p>
+            <a href="#menu" class="button">Explore the menu</a>
+        </div>
+        <div class="welcome-mark" aria-hidden="true">PC</div>
+    </section>
+
+    <section id="account" class="account-section">
+        <div class="section-heading">
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2>Sign in or create an account</h2>
+            <p>Register as a customer or log in to your existing account.</p>
+        </div>
+        <div class="auth-grid">
+            <form id="login-form" class="panel">
+                <h3>Customer login</h3>
+                <p class="form-intro">Welcome back. Enter your account details.</p>
+                <label for="login-username">Username</label>
+                <input id="login-username" name="username" type="text" minlength="3" maxlength="30"
+                       autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" maxlength="72"
+                       autocomplete="current-password" required>
+                <button class="button button-full" type="submit">Log in</button>
+                <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <form id="register-form" class="panel">
+                <h3>Create customer account</h3>
+                <p class="form-intro">Choose a username and a secure password.</p>
+                <label for="register-username">Username</label>
+                <input id="register-username" name="username" type="text" minlength="3" maxlength="30"
+                       pattern="[A-Za-z0-9_]{3,30}" autocomplete="username"
+                       title="Use 3–30 letters, numbers, or underscores." required>
+                <label for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" minlength="8" maxlength="72"
+                       autocomplete="new-password" required>
+                <small>Use 8–72 characters.</small>
+                <button class="button button-full" type="submit">Create account</button>
+                <p id="register-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
     </section>
 
     <section id="menu" class="menu-section">
-        <h2>Our Food and Drinks</h2>
-        <p class="menu-description">Choose from our available canteen products.</p>
-
+        <div class="section-heading">
+            <p class="eyebrow">MADE FOR YOUR BREAK</p>
+            <h2>Our food and drinks</h2>
+            <p>Choose from our available canteen products.</p>
+        </div>
         <div class="menu-grid">
-
-            <div class="menu-card">
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">🍗</div>
                 <h3>Chicken Rice Meal</h3>
                 <p>Delicious chicken served with steamed rice.</p>
                 <strong>₱85.00</strong>
-                <button onclick="selectProduct('Chicken Rice Meal', 85)">Order Now</button>
-            </div>
-
-            <div class="menu-card">
+                <button class="button button-full" type="button" data-product="Chicken Rice Meal" data-price="85">Order now</button>
+            </article>
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">🥪</div>
                 <h3>Ham Sandwich</h3>
                 <p>Fresh bread with ham and vegetables.</p>
                 <strong>₱45.00</strong>
-                <button onclick="selectProduct('Ham Sandwich', 45)">Order Now</button>
-            </div>
-
-            <div class="menu-card">
+                <button class="button button-full" type="button" data-product="Ham Sandwich" data-price="45">Order now</button>
+            </article>
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">🍟</div>
                 <h3>French Fries</h3>
                 <p>Crispy and freshly prepared fries.</p>
                 <strong>₱50.00</strong>
-                <button onclick="selectProduct('French Fries', 50)">Order Now</button>
-            </div>
-
-            <div class="menu-card">
+                <button class="button button-full" type="button" data-product="French Fries" data-price="50">Order now</button>
+            </article>
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">🍔</div>
                 <h3>Chicken Burger</h3>
                 <p>Chicken patty served in a soft burger bun.</p>
                 <strong>₱65.00</strong>
-                <button onclick="selectProduct('Chicken Burger', 65)">Order Now</button>
-            </div>
-
-            <div class="menu-card">
+                <button class="button button-full" type="button" data-product="Chicken Burger" data-price="65">Order now</button>
+            </article>
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">🧋</div>
                 <h3>Iced Tea</h3>
                 <p>Refreshing cold iced tea.</p>
                 <strong>₱25.00</strong>
-                <button onclick="selectProduct('Iced Tea', 25)">Order Now</button>
-            </div>
-
-            <div class="menu-card">
+                <button class="button button-full" type="button" data-product="Iced Tea" data-price="25">Order now</button>
+            </article>
+            <article class="menu-card">
+                <div class="food-icon" aria-hidden="true">💧</div>
                 <h3>Bottled Water</h3>
                 <p>Refreshing drinking water.</p>
                 <strong>₱20.00</strong>
-                <button onclick="selectProduct('Bottled Water', 20)">Order Now</button>
-            </div>
-
+                <button class="button button-full" type="button" data-product="Bottled Water" data-price="20">Order now</button>
+            </article>
         </div>
     </section>
 
     <section id="order-form" class="order-section">
-        <h2>Place Your Order</h2>
+        <div class="section-heading">
+            <p class="eyebrow">QUICK CHECKOUT</p>
+            <h2>Place your order</h2>
+            <p>Select a menu item first, then complete the form.</p>
+        </div>
+        <form id="customer-order" class="panel">
+            <label for="customer-name">Customer name</label>
+            <input type="text" id="customer-name" name="customerName" maxlength="80" required>
 
-        <form id="customer-order">
-            <label for="customer-name">Customer Name</label>
-            <input type="text" id="customer-name" required>
-
-            <label for="product">Selected Product</label>
-            <input type="text" id="product" readonly required>
+            <label for="product">Selected product</label>
+            <input type="text" id="product" name="product" readonly required>
 
             <label for="price">Price</label>
             <input type="text" id="price" readonly>
 
             <label for="quantity">Quantity</label>
-            <input type="number" id="quantity" min="1" max="50" value="1" required>
+            <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" required>
 
-            <div class="total">
-                Total: ₱<span id="total">0.00</span>
+            <div class="total-row">
+                <span>Total</span>
+                <strong>₱<span id="total">0.00</span></strong>
             </div>
-
-            <button type="submit" id="submit-button">Submit Order</button>
+            <button type="submit" id="submit-button" class="button button-full">Submit order</button>
+            <p id="order-message" class="form-message" role="status" aria-live="polite"></p>
+            <div id="confirmation" class="confirmation hidden" aria-live="polite"></div>
         </form>
-
-        <div id="confirmation" class="confirmation" aria-live="polite"></div>
     </section>
 </main>
 
 <footer>
-    <p>Porpis Campus Canteen</p>
+    <strong>Porpis Campus Canteen</strong>
     <p>Campus Canteen Pre-order and Pickup Management System</p>
 </footer>
-
-<script>
-    let selectedPrice = 0;
-
-    function selectProduct(name, price) {
-        document.getElementById("product").value = name;
-        document.getElementById("price").value = "₱" + price.toFixed(2);
-
-        selectedPrice = price;
-
-        document.getElementById("quantity").value = 1;
-        calculateTotal();
-
-        document.getElementById("confirmation").textContent = "";
-
-        document.getElementById("order-form").scrollIntoView({
-            behavior: "smooth"
-        });
-    }
-
-    function calculateTotal() {
-        const quantity = Number(document.getElementById("quantity").value);
-        const total = selectedPrice * quantity;
-
-        document.getElementById("total").textContent =
-            total.toFixed(2);
-    }
-
-    document.getElementById("quantity").addEventListener("input", calculateTotal);
-
-    document.getElementById("customer-order").addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const customerName = document.getElementById("customer-name").value.trim();
-        const product = document.getElementById("product").value;
-        const quantity = Number(document.getElementById("quantity").value);
-        const confirmation = document.getElementById("confirmation");
-        const submitButton = document.getElementById("submit-button");
-
-        if (
-            !customerName ||
-            !product ||
-            selectedPrice <= 0 ||
-            !Number.isInteger(quantity) ||
-            quantity < 1 ||
-            quantity > 50
-        ) {
-            alert("Please complete the form and enter a valid quantity.");
-            return;
-        }
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
-
-        try {
-            const response = await fetch("/api/orders", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    customerName: customerName,
-                    product: product,
-                    quantity: quantity
-                })
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.message || "Unable to submit order.");
-            }
-
-            const order = result.order;
-
-            confirmation.innerHTML = `
-                <h3>Order Submitted Successfully!</h3>
-                <p>Order ID: ${order.id}</p>
-                <p>Customer: ${escapeHTML(order.customerName)}</p>
-                <p>Product: ${escapeHTML(order.product)}</p>
-                <p>Quantity: ${order.quantity}</p>
-                <p>Total: ₱${order.total.toFixed(2)}</p>
-                <p>Status: ${escapeHTML(order.status)}</p>
-            `;
-
-            this.reset();
-            selectedPrice = 0;
-
-            document.getElementById("product").value = "";
-            document.getElementById("price").value = "";
-            document.getElementById("total").textContent = "0.00";
-
-        } catch (error) {
-            confirmation.textContent = "Order failed: " + error.message;
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Submit Order";
-        }
-    });
-
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function(character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[character];
-        });
-    }
-</script>
-
 </body>
 </html>
-
