@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,17 +98,10 @@
                 Total: ₱<span id="total">0.00</span>
             </div>
 
-<<<<<<< HEAD
-            <button type="submit">Submit Order</button>
-        </form>
-
-        <div id="confirmation" class="confirmation"></div>
-=======
             <button type="submit" id="submit-button">Submit Order</button>
         </form>
 
         <div id="confirmation" class="confirmation" aria-live="polite"></div>
->>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
     </section>
 </main>
 
@@ -129,11 +122,8 @@
         document.getElementById("quantity").value = 1;
         calculateTotal();
 
-<<<<<<< HEAD
-=======
         document.getElementById("confirmation").textContent = "";
 
->>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
         document.getElementById("order-form").scrollIntoView({
             behavior: "smooth"
         });
@@ -149,21 +139,12 @@
 
     document.getElementById("quantity").addEventListener("input", calculateTotal);
 
-<<<<<<< HEAD
-    document.getElementById("customer-order").addEventListener("submit", function(event) {
-=======
     document.getElementById("customer-order").addEventListener("submit", async function(event) {
->>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
         event.preventDefault();
 
         const customerName = document.getElementById("customer-name").value.trim();
         const product = document.getElementById("product").value;
         const quantity = Number(document.getElementById("quantity").value);
-<<<<<<< HEAD
-        const total = selectedPrice * quantity;
-
-        if (!customerName || !product || selectedPrice <= 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-=======
         const confirmation = document.getElementById("confirmation");
         const submitButton = document.getElementById("submit-button");
 
@@ -175,29 +156,10 @@
             quantity < 1 ||
             quantity > 50
         ) {
->>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
             alert("Please complete the form and enter a valid quantity.");
             return;
         }
 
-<<<<<<< HEAD
-        document.getElementById("confirmation").innerHTML = `
-            <h3>Order Submitted Successfully!</h3>
-            <p>Customer: ${escapeHTML(customerName)}</p>
-            <p>Product: ${escapeHTML(product)}</p>
-            <p>Quantity: ${quantity}</p>
-            <p>Total: ₱${total.toFixed(2)}</p>
-            <p>Status: Pending</p>
-        `;
-
-        this.reset();
-        selectedPrice = 0;
-        document.getElementById("total").textContent = "0.00";
-    });
-
-    function escapeHTML(value) {
-        return value.replace(/[&<>"']/g, function(character) {
-=======
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
 
@@ -249,7 +211,6 @@
 
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function(character) {
->>>>>>> b0add73 (Complete M4 testing, evidence, and defect reports)
             return {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -263,3 +224,4 @@
 
 </body>
 </html>
+

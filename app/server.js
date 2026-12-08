@@ -21,7 +21,8 @@ const menu = [
 ];
 
 function readOrders() {
-    return JSON.parse(fs.readFileSync(ordersFile, "utf8"));
+    const data = fs.readFileSync(ordersFile, "utf8").replace(/^\uFEFF/, "");
+    return JSON.parse(data);
 }
 
 function saveOrders(orders) {
